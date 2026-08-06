@@ -1,6 +1,39 @@
 // YeboMart Admin API Client
 const API_URL = import.meta.env.VITE_API_URL || 'https://api.yebomart.com';
 
+/** A row from yebopay's wallet ledger (the movements behind the balance). */
+export interface LedgerEntry {
+  id: string;
+  type: 'CREDIT' | 'DEBIT';
+  ref_type: string;
+  amount: number;
+  balance_before: number;
+  balance_after: number;
+  description: string | null;
+  external_ref: string | null;
+  merchant_app: string | null;
+  created_at: string;
+}
+
+export type AdjustmentType = 'GOODWILL' | 'REFUND' | 'CORRECTION';
+
+/** yebomart's own audit row for a manual, admin-authorised balance change. */
+export interface CreditAdjustment {
+  id: string;
+  shopId: string;
+  /** Signed: positive granted, negative clawed back. */
+  amount: number;
+  type: AdjustmentType;
+  reason: string;
+  status: 'PENDING' | 'APPLIED' | 'FAILED';
+  adminId: string;
+  adminEmail: string;
+  yebopayTxnId: string | null;
+  balanceAfter: number | null;
+  failureReason: string | null;
+  createdAt: string;
+}
+
 // Serialize list params into a query string, dropping empty values and the
 // "all" sentinel so we never send `?search=&role=all` (the server treats those
 // as no-filter, but omitting them keeps URLs clean and avoids edge cases).
@@ -161,6 +194,43 @@ class AdminApiClient {
   async deleteShop(shopId: string) {
     return this.request<void>(`/api/admin/shops/${shopId}`, {
       method: 'DELETE',
+    });
+  }
+
+  // Billing — the shop's yebopay credit wallet.
+  //
+  // NOTE the two failure channels. A transport/auth failure comes back as the
+  // usual `error`. A yebopay outage comes back as a SUCCESSFUL response whose
+  // `walletError` is non-null and whose balance/ledger are null — the API
+  // reports the outage explicitly rather than inventing a zero balance, so the
+  // UI must render walletError as a failure and never treat it as "0 credits".
+  async getShopBilling(shopId: string, params?: { limit?: number; offset?: number }) {
+    const query = buildQuery(params);
+    return this.request<{
+      shop: { id: string; name: string; currency: string; currencySymbol: string; status: string };
+      balance: { available: number; currency: string } | null;
+      ledger: {
+        transactions: LedgerEntry[];
+        total: number;
+        limit: number;
+        offset: number;
+      } | null;
+      adjustments: CreditAdjustment[];
+      walletError: string | null;
+    }>(`/api/admin/shops/${shopId}/billing${query}`);
+  }
+
+  async adjustShopCredits(
+    shopId: string,
+    payload: { amount: number; type: AdjustmentType; reason: string }
+  ) {
+    return this.request<{
+      adjustment: CreditAdjustment;
+      balance: { available: number; currency: string };
+      replayed: boolean;
+    }>(`/api/admin/shops/${shopId}/billing/adjust`, {
+      method: 'POST',
+      body: JSON.stringify(payload),
     });
   }
 

@@ -6,6 +6,7 @@ import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from '.
 import { StatusBadge } from '../components/Badge';
 import Button from '../components/Button';
 import Modal from '../components/Modal';
+import ShopBilling from '../components/ShopBilling';
 import {
   Store,
   ArrowLeft,
@@ -20,7 +21,10 @@ import {
   Receipt,
   Users,
   ChevronRight,
+  Wallet,
 } from 'lucide-react';
+
+type Tab = 'overview' | 'billing';
 
 interface StaffUser {
   id: string;
@@ -55,6 +59,7 @@ export default function ShopDetail() {
   const [suspendModalOpen, setSuspendModalOpen] = useState(false);
   const [deleteModalOpen, setDeleteModalOpen] = useState(false);
   const [actionLoading, setActionLoading] = useState(false);
+  const [tab, setTab] = useState<Tab>('overview');
 
   useEffect(() => {
     const fetchShop = async () => {
@@ -130,168 +135,197 @@ export default function ShopDetail() {
         </div>
       </div>
 
-      {/* Stats */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-        {[
-          { label: 'Products', value: shop._count?.products ?? 0, icon: Package },
-          { label: 'Sales', value: shop._count?.sales ?? 0, icon: Receipt },
-          { label: 'Staff', value: shop._count?.users ?? 0, icon: Users },
-        ].map(({ label, value, icon: Icon }) => (
-          <Card key={label}>
-            <CardContent className="flex items-center gap-4">
-              <div className="w-12 h-12 rounded-lg bg-amber-500/10 flex items-center justify-center">
-                <Icon className="w-6 h-6 text-amber-500" />
-              </div>
-              <div>
-                <p className="text-2xl font-bold text-white">{value.toLocaleString()}</p>
-                <p className="text-sm text-slate-400">{label}</p>
-              </div>
-            </CardContent>
-          </Card>
-        ))}
+      {/* Tabs */}
+      <div className="border-b border-slate-700">
+        <nav className="flex gap-6">
+          {([
+            { id: 'overview', label: 'Overview', icon: Store },
+            { id: 'billing', label: 'Billing', icon: Wallet },
+          ] as { id: Tab; label: string; icon: typeof Store }[]).map(({ id, label, icon: Icon }) => (
+            <button
+              key={id}
+              onClick={() => setTab(id)}
+              className={`flex items-center gap-2 px-1 py-3 text-sm font-medium border-b-2 -mb-px transition-colors ${
+                tab === id
+                  ? 'border-amber-500 text-amber-500'
+                  : 'border-transparent text-slate-400 hover:text-white'
+              }`}
+            >
+              <Icon className="w-4 h-4" />
+              {label}
+            </button>
+          ))}
+        </nav>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Shop Info */}
-        <div className="lg:col-span-2">
-          <Card>
-            <CardHeader>
-              <h2 className="text-lg font-semibold text-white flex items-center gap-2">
-                <Store className="w-5 h-5 text-slate-400" />
-                Shop Information
-              </h2>
-            </CardHeader>
-            <CardContent>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                <div className="flex items-start gap-3">
-                  <User className="w-5 h-5 text-slate-500 mt-0.5" />
-                  <div>
-                    <p className="text-sm text-slate-400">Owner Name</p>
-                    <p className="text-white">{shop.ownerName}</p>
-                  </div>
+      {tab === 'billing' ? (
+        <ShopBilling shopId={shop.id} shopName={shop.name} />
+      ) : (
+        <>
+        {/* Stats */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+          {[
+            { label: 'Products', value: shop._count?.products ?? 0, icon: Package },
+            { label: 'Sales', value: shop._count?.sales ?? 0, icon: Receipt },
+            { label: 'Staff', value: shop._count?.users ?? 0, icon: Users },
+          ].map(({ label, value, icon: Icon }) => (
+            <Card key={label}>
+              <CardContent className="flex items-center gap-4">
+                <div className="w-12 h-12 rounded-lg bg-amber-500/10 flex items-center justify-center">
+                  <Icon className="w-6 h-6 text-amber-500" />
                 </div>
-                <div className="flex items-start gap-3">
-                  <Phone className="w-5 h-5 text-slate-500 mt-0.5" />
-                  <div>
-                    <p className="text-sm text-slate-400">Phone</p>
-                    <p className="text-white">{shop.ownerPhone}</p>
-                  </div>
+                <div>
+                  <p className="text-2xl font-bold text-white">{value.toLocaleString()}</p>
+                  <p className="text-sm text-slate-400">{label}</p>
                 </div>
-                <div className="flex items-start gap-3">
-                  <Mail className="w-5 h-5 text-slate-500 mt-0.5" />
-                  <div>
-                    <p className="text-sm text-slate-400">Email</p>
-                    <p className="text-white">{shop.ownerEmail || 'Not provided'}</p>
-                  </div>
-                </div>
-                <div className="flex items-start gap-3">
-                  <MapPin className="w-5 h-5 text-slate-500 mt-0.5" />
-                  <div>
-                    <p className="text-sm text-slate-400">Address</p>
-                    <p className="text-white">{shop.address || 'Not provided'}</p>
-                  </div>
-                </div>
-                <div className="flex items-start gap-3">
-                  <Calendar className="w-5 h-5 text-slate-500 mt-0.5" />
-                  <div>
-                    <p className="text-sm text-slate-400">Joined</p>
-                    <p className="text-white">
-                      {new Date(shop.createdAt).toLocaleDateString('en-US', {
-                        year: 'numeric',
-                        month: 'long',
-                        day: 'numeric',
-                      })}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
+              </CardContent>
+            </Card>
+          ))}
         </div>
 
-        {/* Actions Sidebar */}
-        <div>
-          <Card>
-            <CardHeader>
-              <h2 className="text-lg font-semibold text-white">Actions</h2>
-            </CardHeader>
-            <CardContent className="space-y-3">
-              <Button
-                onClick={() => setSuspendModalOpen(true)}
-                className="w-full"
-                variant="secondary"
-              >
-                <AlertTriangle className="w-4 h-4 mr-2" />
-                {status === 'suspended' ? 'Reactivate' : 'Suspend'}
-              </Button>
-              <Button
-                onClick={() => setDeleteModalOpen(true)}
-                className="w-full"
-                variant="danger"
-              >
-                <Trash2 className="w-4 h-4 mr-2" />
-                Delete Shop
-              </Button>
-            </CardContent>
-          </Card>
-        </div>
-      </div>
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          {/* Shop Info */}
+          <div className="lg:col-span-2">
+            <Card>
+              <CardHeader>
+                <h2 className="text-lg font-semibold text-white flex items-center gap-2">
+                  <Store className="w-5 h-5 text-slate-400" />
+                  Shop Information
+                </h2>
+              </CardHeader>
+              <CardContent>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                  <div className="flex items-start gap-3">
+                    <User className="w-5 h-5 text-slate-500 mt-0.5" />
+                    <div>
+                      <p className="text-sm text-slate-400">Owner Name</p>
+                      <p className="text-white">{shop.ownerName}</p>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <Phone className="w-5 h-5 text-slate-500 mt-0.5" />
+                    <div>
+                      <p className="text-sm text-slate-400">Phone</p>
+                      <p className="text-white">{shop.ownerPhone}</p>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <Mail className="w-5 h-5 text-slate-500 mt-0.5" />
+                    <div>
+                      <p className="text-sm text-slate-400">Email</p>
+                      <p className="text-white">{shop.ownerEmail || 'Not provided'}</p>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <MapPin className="w-5 h-5 text-slate-500 mt-0.5" />
+                    <div>
+                      <p className="text-sm text-slate-400">Address</p>
+                      <p className="text-white">{shop.address || 'Not provided'}</p>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <Calendar className="w-5 h-5 text-slate-500 mt-0.5" />
+                    <div>
+                      <p className="text-sm text-slate-400">Joined</p>
+                      <p className="text-white">
+                        {new Date(shop.createdAt).toLocaleDateString('en-US', {
+                          year: 'numeric',
+                          month: 'long',
+                          day: 'numeric',
+                        })}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
 
-      {/* Staff */}
-      <Card>
-        <CardHeader>
-          <h2 className="text-lg font-semibold text-white flex items-center gap-2">
-            <Users className="w-5 h-5 text-slate-400" />
-            Staff
-            <span className="text-sm font-normal text-slate-400">
-              ({shop.users?.length ?? 0})
-            </span>
-          </h2>
-        </CardHeader>
-        <CardContent className="p-0">
-          {shop.users && shop.users.length > 0 ? (
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Name</TableHead>
-                  <TableHead>Role</TableHead>
-                  <TableHead>Phone</TableHead>
-                  <TableHead>Status</TableHead>
-                  <TableHead>Last Login</TableHead>
-                  <TableHead></TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {shop.users.map((member) => (
-                  <TableRow key={member.id} onClick={() => navigate(`/users/${member.id}`)}>
-                    <TableCell>
-                      <span className="font-medium text-white">{member.name}</span>
-                    </TableCell>
-                    <TableCell>{member.role}</TableCell>
-                    <TableCell>{member.phone}</TableCell>
-                    <TableCell>
-                      <StatusBadge status={member.isActive ? 'active' : 'inactive'} />
-                    </TableCell>
-                    <TableCell>
-                      {member.lastLoginAt
-                        ? new Date(member.lastLoginAt).toLocaleDateString()
-                        : 'Never'}
-                    </TableCell>
-                    <TableCell>
-                      <ChevronRight className="w-5 h-5 text-slate-500" />
-                    </TableCell>
+          {/* Actions Sidebar */}
+          <div>
+            <Card>
+              <CardHeader>
+                <h2 className="text-lg font-semibold text-white">Actions</h2>
+              </CardHeader>
+              <CardContent className="space-y-3">
+                <Button
+                  onClick={() => setSuspendModalOpen(true)}
+                  className="w-full"
+                  variant="secondary"
+                >
+                  <AlertTriangle className="w-4 h-4 mr-2" />
+                  {status === 'suspended' ? 'Reactivate' : 'Suspend'}
+                </Button>
+                <Button
+                  onClick={() => setDeleteModalOpen(true)}
+                  className="w-full"
+                  variant="danger"
+                >
+                  <Trash2 className="w-4 h-4 mr-2" />
+                  Delete Shop
+                </Button>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+
+        {/* Staff */}
+        <Card>
+          <CardHeader>
+            <h2 className="text-lg font-semibold text-white flex items-center gap-2">
+              <Users className="w-5 h-5 text-slate-400" />
+              Staff
+              <span className="text-sm font-normal text-slate-400">
+                ({shop.users?.length ?? 0})
+              </span>
+            </h2>
+          </CardHeader>
+          <CardContent className="p-0">
+            {shop.users && shop.users.length > 0 ? (
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Name</TableHead>
+                    <TableHead>Role</TableHead>
+                    <TableHead>Phone</TableHead>
+                    <TableHead>Status</TableHead>
+                    <TableHead>Last Login</TableHead>
+                    <TableHead></TableHead>
                   </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          ) : (
-            <div className="p-8 text-center">
-              <Users className="w-12 h-12 text-slate-600 mx-auto mb-4" />
-              <p className="text-slate-400">No staff yet</p>
-            </div>
-          )}
-        </CardContent>
-      </Card>
+                </TableHeader>
+                <TableBody>
+                  {shop.users.map((member) => (
+                    <TableRow key={member.id} onClick={() => navigate(`/users/${member.id}`)}>
+                      <TableCell>
+                        <span className="font-medium text-white">{member.name}</span>
+                      </TableCell>
+                      <TableCell>{member.role}</TableCell>
+                      <TableCell>{member.phone}</TableCell>
+                      <TableCell>
+                        <StatusBadge status={member.isActive ? 'active' : 'inactive'} />
+                      </TableCell>
+                      <TableCell>
+                        {member.lastLoginAt
+                          ? new Date(member.lastLoginAt).toLocaleDateString()
+                          : 'Never'}
+                      </TableCell>
+                      <TableCell>
+                        <ChevronRight className="w-5 h-5 text-slate-500" />
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            ) : (
+              <div className="p-8 text-center">
+                <Users className="w-12 h-12 text-slate-600 mx-auto mb-4" />
+                <p className="text-slate-400">No staff yet</p>
+              </div>
+            )}
+          </CardContent>
+        </Card>
+        </>
+      )}
 
       {/* Suspend Modal */}
       <Modal
