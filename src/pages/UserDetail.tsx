@@ -4,6 +4,7 @@ import { adminApi } from '../api/client';
 import { Card, CardContent, CardHeader } from '../components/Card';
 import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from '../components/Table';
 import Badge from '../components/Badge';
+import ErrorState from '../components/ErrorState';
 import {
   ArrowLeft,
   User,
@@ -82,20 +83,28 @@ export default function UserDetail() {
   const navigate = useNavigate();
   const [data, setData] = useState<UserDetail | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [period, setPeriod] = useState(30);
+  const [reloadKey, setReloadKey] = useState(0);
 
   useEffect(() => {
     const fetchData = async () => {
       if (!id) return;
       setIsLoading(true);
-      const { data: result } = await adminApi.getUserDetail(id, period);
-      if (result) {
+      setLoadError(null);
+      const { data: result, error } = await adminApi.getUserDetail(id, period);
+      if (error) {
+        setLoadError(error);
+        setData(null);
+      } else if (result) {
         setData(result);
+      } else {
+        setData(null);
       }
       setIsLoading(false);
     };
     fetchData();
-  }, [id, period]);
+  }, [id, period, reloadKey]);
 
   const formatCurrency = (amount: number) => {
     return `E${amount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
@@ -148,6 +157,16 @@ export default function UserDetail() {
       <div className="flex items-center justify-center h-64">
         <div className="w-8 h-8 border-4 border-amber-500 border-t-transparent rounded-full animate-spin" />
       </div>
+    );
+  }
+
+  if (loadError) {
+    return (
+      <Card>
+        <CardContent>
+          <ErrorState message={loadError} onRetry={() => setReloadKey((k) => k + 1)} />
+        </CardContent>
+      </Card>
     );
   }
 

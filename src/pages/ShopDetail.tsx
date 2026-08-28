@@ -6,6 +6,7 @@ import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from '.
 import { StatusBadge } from '../components/Badge';
 import Button from '../components/Button';
 import Modal from '../components/Modal';
+import ErrorState from '../components/ErrorState';
 import {
   Store,
   ArrowLeft,
@@ -51,44 +52,60 @@ export default function ShopDetail() {
   const navigate = useNavigate();
   const [shop, setShop] = useState<Shop | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [status, setStatus] = useState<'active' | 'suspended'>('active');
   const [suspendModalOpen, setSuspendModalOpen] = useState(false);
   const [deleteModalOpen, setDeleteModalOpen] = useState(false);
   const [actionLoading, setActionLoading] = useState(false);
+  const [suspendError, setSuspendError] = useState<string | null>(null);
+  const [deleteError, setDeleteError] = useState<string | null>(null);
+  const [reloadKey, setReloadKey] = useState(0);
 
   useEffect(() => {
     const fetchShop = async () => {
-      const { data } = await adminApi.getShop(id!);
-      if (data) {
+      setIsLoading(true);
+      setLoadError(null);
+      const { data, error } = await adminApi.getShop(id!);
+      if (error) {
+        setLoadError(error);
+        setShop(null);
+      } else if (data) {
         setShop(data);
         // status arrives as the uppercase enum (ACTIVE | SUSPENDED); the local
         // state + suspend toggle speak lowercase, same as Shops.tsx.
         setStatus(String(data.status || 'active').toLowerCase() === 'suspended' ? 'suspended' : 'active');
+      } else {
+        setShop(null);
       }
       setIsLoading(false);
     };
     fetchShop();
-  }, [id]);
+  }, [id, reloadKey]);
 
   const handleSuspend = async () => {
     setActionLoading(true);
+    setSuspendError(null);
     const newStatus = status === 'suspended' ? 'active' : 'suspended';
     const { error } = await adminApi.updateShopStatus(id!, newStatus);
-    if (!error) {
-      setStatus(newStatus);
-    }
     setActionLoading(false);
+    if (error) {
+      setSuspendError(error);
+      return;
+    }
+    setStatus(newStatus);
     setSuspendModalOpen(false);
   };
 
   const handleDelete = async () => {
     setActionLoading(true);
+    setDeleteError(null);
     const { error } = await adminApi.deleteShop(id!);
     setActionLoading(false);
-    if (!error) {
-      navigate('/shops');
+    if (error) {
+      setDeleteError(error);
+      return;
     }
-    setDeleteModalOpen(false);
+    navigate('/shops');
   };
 
   if (isLoading) {
@@ -97,6 +114,16 @@ export default function ShopDetail() {
         <div className="h-10 w-48 bg-slate-800 rounded animate-pulse" />
         <div className="h-64 bg-slate-800 rounded-xl animate-pulse" />
       </div>
+    );
+  }
+
+  if (loadError) {
+    return (
+      <Card>
+        <CardContent>
+          <ErrorState message={loadError} onRetry={() => setReloadKey((k) => k + 1)} />
+        </CardContent>
+      </Card>
     );
   }
 
@@ -296,7 +323,10 @@ export default function ShopDetail() {
       {/* Suspend Modal */}
       <Modal
         isOpen={suspendModalOpen}
-        onClose={() => setSuspendModalOpen(false)}
+        onClose={() => {
+          setSuspendModalOpen(false);
+          setSuspendError(null);
+        }}
         title={status === 'suspended' ? 'Reactivate Shop' : 'Suspend Shop'}
       >
         <div className="space-y-4">
@@ -305,8 +335,21 @@ export default function ShopDetail() {
               ? 'Are you sure you want to reactivate this shop? The owner will regain access immediately.'
               : 'Are you sure you want to suspend this shop? The owner will lose access until reactivated.'}
           </p>
+          {suspendError && (
+            <div className="flex items-center gap-2 p-3 bg-red-500/10 border border-red-500/20 rounded-lg text-red-400 text-sm">
+              <AlertTriangle className="w-4 h-4 flex-shrink-0" />
+              {suspendError}
+            </div>
+          )}
           <div className="flex gap-3">
-            <Button variant="secondary" onClick={() => setSuspendModalOpen(false)} className="flex-1">
+            <Button
+              variant="secondary"
+              onClick={() => {
+                setSuspendModalOpen(false);
+                setSuspendError(null);
+              }}
+              className="flex-1"
+            >
               Cancel
             </Button>
             <Button
@@ -324,7 +367,10 @@ export default function ShopDetail() {
       {/* Delete Modal */}
       <Modal
         isOpen={deleteModalOpen}
-        onClose={() => setDeleteModalOpen(false)}
+        onClose={() => {
+          setDeleteModalOpen(false);
+          setDeleteError(null);
+        }}
         title="Delete Shop"
       >
         <div className="space-y-4">
@@ -334,8 +380,21 @@ export default function ShopDetail() {
               Deleting this shop will permanently remove all associated data including products, sales, and user accounts.
             </p>
           </div>
+          {deleteError && (
+            <div className="flex items-center gap-2 p-3 bg-red-500/10 border border-red-500/20 rounded-lg text-red-400 text-sm">
+              <AlertTriangle className="w-4 h-4 flex-shrink-0" />
+              {deleteError}
+            </div>
+          )}
           <div className="flex gap-3">
-            <Button variant="secondary" onClick={() => setDeleteModalOpen(false)} className="flex-1">
+            <Button
+              variant="secondary"
+              onClick={() => {
+                setDeleteModalOpen(false);
+                setDeleteError(null);
+              }}
+              className="flex-1"
+            >
               Cancel
             </Button>
             <Button variant="danger" onClick={handleDelete} isLoading={actionLoading} className="flex-1">
