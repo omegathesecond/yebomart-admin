@@ -22,3 +22,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# macOS AppleDouble resource forks
+._*
+.DS_Store
+.claude/launch.json

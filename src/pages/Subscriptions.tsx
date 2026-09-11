@@ -42,10 +42,10 @@ export default function Subscriptions() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-white">Shop Status</h1>
-          <p className="text-slate-400">Breakdown of all shops by account status</p>
+          <h1 className="text-2xl font-bold text-ink">Shop Status</h1>
+          <p className="text-mute">Breakdown of all shops by account status</p>
         </div>
-        <div className="flex items-center gap-2 text-sm text-slate-400">
+        <div className="flex items-center gap-2 text-sm text-mute">
           <CreditCard className="w-4 h-4" />
           {totalShops} shops
         </div>
@@ -53,7 +53,7 @@ export default function Subscriptions() {
 
       {isLoading ? (
         <div className="p-8 text-center">
-          <div className="w-8 h-8 border-4 border-amber-500 border-t-transparent rounded-full animate-spin mx-auto" />
+          <div className="w-8 h-8 border-4 border-ink border-t-transparent rounded-full animate-spin mx-auto" />
         </div>
       ) : error ? (
         <Card>
@@ -65,8 +65,8 @@ export default function Subscriptions() {
         <Card>
           <CardContent>
             <div className="p-8 text-center">
-              <Store className="w-12 h-12 text-slate-600 mx-auto mb-4" />
-              <p className="text-slate-400">No shops found</p>
+              <Store className="w-12 h-12 text-mist mx-auto mb-4" />
+              <p className="text-mute">No shops found</p>
             </div>
           </CardContent>
         </Card>
@@ -78,8 +78,8 @@ export default function Subscriptions() {
                 <StatusBadge status={bucket.status.toLowerCase()} />
               </CardHeader>
               <CardContent>
-                <p className="text-3xl font-bold text-white">{bucket.count.toLocaleString()}</p>
-                <p className="text-sm text-slate-400 mt-1">
+                <p className="text-3xl font-bold text-ink">{bucket.count.toLocaleString()}</p>
+                <p className="text-sm text-mute mt-1">
                   {totalShops > 0 ? `${Math.round((bucket.count / totalShops) * 100)}% of shops` : ''}
                 </p>
               </CardContent>

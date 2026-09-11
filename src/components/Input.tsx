@@ -12,7 +12,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
     return (
       <div className="space-y-1">
         {label && (
-          <label className="block text-sm font-medium text-slate-300">
+          <label className="block text-sm font-medium text-body">
             {label}
           </label>
         )}
@@ -20,14 +20,14 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
           ref={ref}
           type={type}
           className={clsx(
-            'w-full px-4 py-2 bg-slate-700 border rounded-lg text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent transition-colors',
-            error ? 'border-red-500' : 'border-slate-600',
+            'w-full px-4 py-2 bg-shade border rounded-sharp text-ink placeholder-mist focus:outline-none focus:ring-2 focus:ring-ink focus:border-transparent transition-colors',
+            error ? 'border-bad' : 'border-line-strong',
             className
           )}
           {...props}
         />
         {error && (
-          <p className="text-sm text-red-500">{error}</p>
+          <p className="text-sm text-bad">{error}</p>
         )}
       </div>
     );

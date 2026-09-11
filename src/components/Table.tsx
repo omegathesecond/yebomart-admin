@@ -17,7 +17,7 @@ export function Table({ children, className }: TableProps) {
 
 export function TableHeader({ children, className }: TableProps) {
   return (
-    <thead className={clsx('bg-slate-800/50', className)}>
+    <thead className={clsx('border-b border-line-strong', className)}>
       {children}
     </thead>
   );
@@ -25,7 +25,7 @@ export function TableHeader({ children, className }: TableProps) {
 
 export function TableBody({ children, className }: TableProps) {
   return (
-    <tbody className={clsx('divide-y divide-slate-700', className)}>
+    <tbody className={clsx('divide-y divide-line', className)}>
       {children}
     </tbody>
   );
@@ -36,7 +36,7 @@ export function TableRow({ children, className, onClick }: TableProps & { onClic
     <tr
       onClick={onClick}
       className={clsx(
-        'hover:bg-slate-700/50 transition-colors',
+        'transition-colors hover:bg-sand',
         onClick && 'cursor-pointer',
         className
       )}
@@ -50,7 +50,7 @@ export function TableHead({ children, className }: TableProps) {
   return (
     <th
       className={clsx(
-        'px-4 py-3 text-left text-xs font-medium text-slate-400 uppercase tracking-wider',
+        'eyebrow px-4 pb-2.5 pt-3 text-left',
         className
       )}
     >
@@ -61,7 +61,7 @@ export function TableHead({ children, className }: TableProps) {
 
 export function TableCell({ children, className }: TableProps) {
   return (
-    <td className={clsx('px-4 py-3 text-sm text-slate-300', className)}>
+    <td className={clsx('px-4 py-3 text-[13.5px]', className)}>
       {children}
     </td>
   );

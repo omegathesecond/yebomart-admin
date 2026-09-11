@@ -10,13 +10,13 @@ export default function Badge({ children, variant = 'default', className }: Badg
   return (
     <span
       className={clsx(
-        'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium',
+        'badge',
         {
-          'bg-slate-600 text-slate-200': variant === 'default',
-          'bg-green-500/20 text-green-400': variant === 'success',
-          'bg-amber-500/20 text-amber-400': variant === 'warning',
-          'bg-red-500/20 text-red-400': variant === 'danger',
-          'bg-blue-500/20 text-blue-400': variant === 'info',
+          'badge-default': variant === 'default',
+          'badge-success': variant === 'success',
+          'badge-warning': variant === 'warning',
+          'badge-danger': variant === 'danger',
+          'badge-info': variant === 'info',
         },
         className
       )}
