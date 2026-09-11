@@ -20,10 +20,10 @@ function FeedbackBanner({ feedback }: { feedback: Feedback }) {
   const isError = feedback.type === 'error';
   return (
     <div
-      className={`flex items-start gap-3 p-3 rounded-lg border ${
+      className={`flex items-start gap-3 p-3 rounded-sharp border ${
         isError
-          ? 'border-red-500/30 bg-red-500/10 text-red-300'
-          : 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300'
+          ? 'border-bad/30 bg-bad/10 text-bad'
+          : 'border-ok/30 bg-ok/10 text-ok'
       }`}
     >
       {isError ? (
@@ -125,8 +125,8 @@ export default function Settings() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-white">Settings</h1>
-        <p className="text-slate-400">Manage your admin account</p>
+        <h1 className="text-2xl font-bold text-ink">Settings</h1>
+        <p className="text-mute">Manage your admin account</p>
       </div>
 
       <div className="flex flex-col lg:flex-row gap-6">
@@ -138,10 +138,10 @@ export default function Settings() {
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+                  className={`w-full flex items-center gap-3 px-3 py-2 rounded-sharp text-sm font-medium transition-colors ${
                     activeTab === tab.id
-                      ? 'bg-amber-500/10 text-amber-500'
-                      : 'text-slate-400 hover:bg-slate-700 hover:text-white'
+                      ? 'bg-wash text-brick'
+                      : 'text-mute hover:bg-shade hover:text-ink'
                   }`}
                 >
                   <tab.icon className="w-5 h-5" />
@@ -157,8 +157,8 @@ export default function Settings() {
           {activeTab === 'profile' && (
             <Card>
               <CardHeader>
-                <h2 className="text-lg font-semibold text-white flex items-center gap-2">
-                  <User className="w-5 h-5 text-slate-400" />
+                <h2 className="text-lg font-semibold text-ink flex items-center gap-2">
+                  <User className="w-5 h-5 text-mute" />
                   Profile Settings
                 </h2>
               </CardHeader>
@@ -166,16 +166,16 @@ export default function Settings() {
                 {profileLoadError ? (
                   <FeedbackBanner feedback={{ type: 'error', text: profileLoadError }} />
                 ) : profileLoading ? (
-                  <p className="text-sm text-slate-400">Loading profile…</p>
+                  <p className="text-sm text-mute">Loading profile…</p>
                 ) : (
                   <>
-                    <div className="flex items-center gap-4 pb-4 border-b border-slate-700">
-                      <div className="w-16 h-16 bg-gradient-to-br from-amber-500 to-orange-600 rounded-full flex items-center justify-center">
-                        <span className="text-2xl font-bold text-white">{initials}</span>
+                    <div className="flex items-center gap-4 pb-4 border-b border-line">
+                      <div className="w-16 h-16 bg-brand rounded-full flex items-center justify-center">
+                        <span className="text-2xl font-bold text-ink">{initials}</span>
                       </div>
                       <div>
-                        <p className="font-medium text-white">{name}</p>
-                        <p className="text-sm text-slate-400">{email}</p>
+                        <p className="font-medium text-ink">{name}</p>
+                        <p className="text-sm text-mute">{email}</p>
                       </div>
                     </div>
                     <Input
@@ -209,15 +209,15 @@ export default function Settings() {
           {activeTab === 'security' && (
             <Card>
               <CardHeader>
-                <h2 className="text-lg font-semibold text-white flex items-center gap-2">
-                  <Shield className="w-5 h-5 text-slate-400" />
+                <h2 className="text-lg font-semibold text-ink flex items-center gap-2">
+                  <Shield className="w-5 h-5 text-mute" />
                   Security Settings
                 </h2>
               </CardHeader>
               <CardContent className="space-y-4">
-                <div className="pb-4 border-b border-slate-700">
-                  <h3 className="font-medium text-white mb-1">Change Password</h3>
-                  <p className="text-sm text-slate-400">Update your password to keep your account secure</p>
+                <div className="pb-4 border-b border-line">
+                  <h3 className="font-medium text-ink mb-1">Change Password</h3>
+                  <p className="text-sm text-mute">Update your password to keep your account secure</p>
                 </div>
                 <Input
                   label="Current Password"

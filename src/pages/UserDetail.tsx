@@ -146,16 +146,16 @@ export default function UserDetail() {
 
   const getInsightIcon = (type: string) => {
     switch (type) {
-      case 'positive': return <CheckCircle className="w-5 h-5 text-emerald-400" />;
-      case 'warning': return <AlertTriangle className="w-5 h-5 text-amber-400" />;
-      default: return <Info className="w-5 h-5 text-blue-400" />;
+      case 'positive': return <CheckCircle className="w-5 h-5 text-ok" />;
+      case 'warning': return <AlertTriangle className="w-5 h-5 text-brick" />;
+      default: return <Info className="w-5 h-5 text-body" />;
     }
   };
 
   if (isLoading) {
     return (
       <div className="flex items-center justify-center h-64">
-        <div className="w-8 h-8 border-4 border-amber-500 border-t-transparent rounded-full animate-spin" />
+        <div className="w-8 h-8 border-4 border-ink border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
@@ -173,9 +173,9 @@ export default function UserDetail() {
   if (!data) {
     return (
       <div className="text-center py-12">
-        <User className="w-16 h-16 mx-auto text-slate-600 mb-4" />
-        <h2 className="text-xl font-semibold text-white mb-2">User not found</h2>
-        <button onClick={() => navigate('/users')} className="text-amber-500 hover:underline">
+        <User className="w-16 h-16 mx-auto text-mist mb-4" />
+        <h2 className="text-xl font-semibold text-ink mb-2">User not found</h2>
+        <button onClick={() => navigate('/users')} className="text-brick hover:underline">
           ← Back to Users
         </button>
       </div>
@@ -190,31 +190,31 @@ export default function UserDetail() {
       <div className="flex items-center gap-4">
         <button
           onClick={() => navigate('/users')}
-          className="p-2 hover:bg-slate-700 rounded-lg transition-colors"
+          className="p-2 hover:bg-shade rounded-sharp transition-colors"
         >
-          <ArrowLeft className="w-5 h-5 text-slate-400" />
+          <ArrowLeft className="w-5 h-5 text-mute" />
         </button>
         <div className="flex-1">
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 bg-gradient-to-br from-amber-500 to-orange-600 rounded-full flex items-center justify-center">
-              <span className="text-xl font-bold text-white">
+            <div className="w-12 h-12 bg-brand rounded-full flex items-center justify-center">
+              <span className="text-xl font-bold text-ink">
                 {user.name.charAt(0).toUpperCase()}
               </span>
             </div>
             <div>
-              <h1 className="text-2xl font-bold text-white flex items-center gap-2">
+              <h1 className="text-2xl font-bold text-ink flex items-center gap-2">
                 {user.name}
                 {getRoleBadge(user.role)}
                 {!user.isActive && <Badge variant="danger">Inactive</Badge>}
               </h1>
-              <p className="text-slate-400">Staff at {user.shop.name}</p>
+              <p className="text-mute">Staff at {user.shop.name}</p>
             </div>
           </div>
         </div>
         <select
           value={period}
           onChange={(e) => setPeriod(Number(e.target.value))}
-          className="px-3 py-2 bg-slate-700 border border-slate-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-amber-500"
+          className="px-3 py-2 bg-shade border border-line-strong rounded-sharp text-ink focus:outline-none focus:ring-2 focus:ring-ink"
         >
           <option value={7}>Last 7 days</option>
           <option value={30}>Last 30 days</option>
@@ -226,27 +226,27 @@ export default function UserDetail() {
       <Card>
         <CardContent className="p-4">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <div className="flex items-center gap-2 text-slate-300">
-              <Phone className="w-4 h-4 text-slate-500" />
+            <div className="flex items-center gap-2 text-body">
+              <Phone className="w-4 h-4 text-mist" />
               <span>{user.phone}</span>
             </div>
             {user.email && (
-              <div className="flex items-center gap-2 text-slate-300">
-                <Mail className="w-4 h-4 text-slate-500" />
+              <div className="flex items-center gap-2 text-body">
+                <Mail className="w-4 h-4 text-mist" />
                 <span>{user.email}</span>
               </div>
             )}
-            <div className="flex items-center gap-2 text-slate-300">
-              <Store className="w-4 h-4 text-slate-500" />
+            <div className="flex items-center gap-2 text-body">
+              <Store className="w-4 h-4 text-mist" />
               <span>{user.shop.name}</span>
             </div>
-            <div className="flex items-center gap-2 text-slate-300">
-              <Calendar className="w-4 h-4 text-slate-500" />
+            <div className="flex items-center gap-2 text-body">
+              <Calendar className="w-4 h-4 text-mist" />
               <span>Joined {formatDate(user.createdAt)}</span>
             </div>
             {user.lastLoginAt && (
-              <div className="flex items-center gap-2 text-slate-300">
-                <Clock className="w-4 h-4 text-slate-500" />
+              <div className="flex items-center gap-2 text-body">
+                <Clock className="w-4 h-4 text-mist" />
                 <span>Last login {formatDateTime(user.lastLoginAt)}</span>
               </div>
             )}
@@ -259,12 +259,12 @@ export default function UserDetail() {
         <Card>
           <CardContent className="p-4">
             <div className="flex items-center gap-3">
-              <div className="p-2 bg-emerald-500/20 rounded-lg">
-                <DollarSign className="w-5 h-5 text-emerald-400" />
+              <div className="p-2 bg-ok/20 rounded-sharp">
+                <DollarSign className="w-5 h-5 text-ok" />
               </div>
               <div>
-                <p className="text-sm text-slate-400">Total Revenue</p>
-                <p className="text-xl font-bold text-white">{formatCurrency(stats.totalRevenue)}</p>
+                <p className="text-sm text-mute">Total Revenue</p>
+                <p className="text-xl font-bold text-ink">{formatCurrency(stats.totalRevenue)}</p>
               </div>
             </div>
           </CardContent>
@@ -272,12 +272,12 @@ export default function UserDetail() {
         <Card>
           <CardContent className="p-4">
             <div className="flex items-center gap-3">
-              <div className="p-2 bg-blue-500/20 rounded-lg">
-                <ShoppingCart className="w-5 h-5 text-blue-400" />
+              <div className="p-2 bg-sand/20 rounded-sharp">
+                <ShoppingCart className="w-5 h-5 text-body" />
               </div>
               <div>
-                <p className="text-sm text-slate-400">Transactions</p>
-                <p className="text-xl font-bold text-white">{stats.transactionCount}</p>
+                <p className="text-sm text-mute">Transactions</p>
+                <p className="text-xl font-bold text-ink">{stats.transactionCount}</p>
               </div>
             </div>
           </CardContent>
@@ -285,12 +285,12 @@ export default function UserDetail() {
         <Card>
           <CardContent className="p-4">
             <div className="flex items-center gap-3">
-              <div className="p-2 bg-amber-500/20 rounded-lg">
-                <TrendingUp className="w-5 h-5 text-amber-400" />
+              <div className="p-2 bg-wash rounded-sharp">
+                <TrendingUp className="w-5 h-5 text-brick" />
               </div>
               <div>
-                <p className="text-sm text-slate-400">Avg Transaction</p>
-                <p className="text-xl font-bold text-white">{formatCurrency(stats.averageTransaction)}</p>
+                <p className="text-sm text-mute">Avg Transaction</p>
+                <p className="text-xl font-bold text-ink">{formatCurrency(stats.averageTransaction)}</p>
               </div>
             </div>
           </CardContent>
@@ -298,12 +298,12 @@ export default function UserDetail() {
         <Card>
           <CardContent className="p-4">
             <div className="flex items-center gap-3">
-              <div className="p-2 bg-red-500/20 rounded-lg">
-                <XCircle className="w-5 h-5 text-red-400" />
+              <div className="p-2 bg-bad/20 rounded-sharp">
+                <XCircle className="w-5 h-5 text-bad" />
               </div>
               <div>
-                <p className="text-sm text-slate-400">Void Rate</p>
-                <p className="text-xl font-bold text-white">{stats.voidRate.toFixed(1)}%</p>
+                <p className="text-sm text-mute">Void Rate</p>
+                <p className="text-xl font-bold text-ink">{stats.voidRate.toFixed(1)}%</p>
               </div>
             </div>
           </CardContent>
@@ -314,17 +314,17 @@ export default function UserDetail() {
       {insights.length > 0 && (
         <Card>
           <CardHeader>
-            <h3 className="text-lg font-semibold text-white flex items-center gap-2">
-              <Sparkles className="w-5 h-5 text-amber-500" />
+            <h3 className="text-lg font-semibold text-ink flex items-center gap-2">
+              <Sparkles className="w-5 h-5 text-brick" />
               AI Insights
             </h3>
           </CardHeader>
           <CardContent>
             <div className="space-y-3">
               {insights.map((insight, index) => (
-                <div key={index} className="flex items-start gap-3 p-3 bg-slate-700/50 rounded-lg">
+                <div key={index} className="flex items-start gap-3 p-3 bg-shade/50 rounded-sharp">
                   {getInsightIcon(insight.type)}
-                  <p className="text-slate-300">{insight.text}</p>
+                  <p className="text-body">{insight.text}</p>
                 </div>
               ))}
             </div>
@@ -336,30 +336,30 @@ export default function UserDetail() {
       <div className="grid lg:grid-cols-2 gap-6">
         <Card>
           <CardHeader>
-            <h3 className="text-lg font-semibold text-white">Revenue Over Time</h3>
+            <h3 className="text-lg font-semibold text-ink">Revenue Over Time</h3>
           </CardHeader>
           <CardContent>
             {dailySales.length > 0 ? (
               <ResponsiveContainer width="100%" height={250}>
                 <LineChart data={dailySales}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
+                  <CartesianGrid vertical={false} stroke="rgba(26,24,20,0.12)" />
                   <XAxis 
                     dataKey="date" 
-                    stroke="#94a3b8"
+                    stroke="rgba(26,24,20,0.28)" tick={{ fill: '#78716c', fontSize: 11 }} tickLine={false}
                     tickFormatter={(val) => new Date(val).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
                   />
-                  <YAxis stroke="#94a3b8" tickFormatter={(val) => `E${val}`} />
+                  <YAxis stroke="rgba(26,24,20,0.28)" tick={{ fill: '#78716c', fontSize: 11 }} tickLine={false} tickFormatter={(val) => `E${val}`} />
                   <Tooltip
-                    contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #334155', borderRadius: '8px' }}
-                    labelStyle={{ color: '#f8fafc' }}
+                    contentStyle={{ backgroundColor: '#fdfbf7', border: '1px solid rgba(26,24,20,0.28)', borderRadius: '8px' }}
+                    labelStyle={{ color: '#1a1814', fontWeight: 600 }}
                     formatter={(value) => [`E${Number(value).toFixed(2)}`, 'Revenue']}
                     labelFormatter={(label) => new Date(label).toLocaleDateString()}
                   />
-                  <Line type="monotone" dataKey="revenue" stroke="#f59e0b" strokeWidth={2} dot={false} />
+                  <Line type="monotone" dataKey="revenue" stroke="#1a1814" strokeWidth={2} dot={false} />
                 </LineChart>
               </ResponsiveContainer>
             ) : (
-              <div className="h-[250px] flex items-center justify-center text-slate-500">
+              <div className="h-[250px] flex items-center justify-center text-mist">
                 No sales data for this period
               </div>
             )}
@@ -368,30 +368,30 @@ export default function UserDetail() {
 
         <Card>
           <CardHeader>
-            <h3 className="text-lg font-semibold text-white">Daily Transactions</h3>
+            <h3 className="text-lg font-semibold text-ink">Daily Transactions</h3>
           </CardHeader>
           <CardContent>
             {dailySales.length > 0 ? (
               <ResponsiveContainer width="100%" height={250}>
                 <BarChart data={dailySales}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
+                  <CartesianGrid vertical={false} stroke="rgba(26,24,20,0.12)" />
                   <XAxis 
                     dataKey="date" 
-                    stroke="#94a3b8"
+                    stroke="rgba(26,24,20,0.28)" tick={{ fill: '#78716c', fontSize: 11 }} tickLine={false}
                     tickFormatter={(val) => new Date(val).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
                   />
-                  <YAxis stroke="#94a3b8" />
+                  <YAxis stroke="rgba(26,24,20,0.28)" tick={{ fill: '#78716c', fontSize: 11 }} tickLine={false} />
                   <Tooltip
-                    contentStyle={{ backgroundColor: '#1e293b', border: '1px solid #334155', borderRadius: '8px' }}
-                    labelStyle={{ color: '#f8fafc' }}
+                    contentStyle={{ backgroundColor: '#fdfbf7', border: '1px solid rgba(26,24,20,0.28)', borderRadius: '8px' }}
+                    labelStyle={{ color: '#1a1814', fontWeight: 600 }}
                     formatter={(value) => [Number(value), 'Transactions']}
                     labelFormatter={(label) => new Date(label).toLocaleDateString()}
                   />
-                  <Bar dataKey="transactions" fill="#3b82f6" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="transactions" fill="#1a1814" maxBarSize={24} radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             ) : (
-              <div className="h-[250px] flex items-center justify-center text-slate-500">
+              <div className="h-[250px] flex items-center justify-center text-mist">
                 No transaction data for this period
               </div>
             )}
@@ -402,7 +402,7 @@ export default function UserDetail() {
       {/* Recent Transactions */}
       <Card>
         <CardHeader>
-          <h3 className="text-lg font-semibold text-white">Recent Transactions</h3>
+          <h3 className="text-lg font-semibold text-ink">Recent Transactions</h3>
         </CardHeader>
         <CardContent className="p-0">
           {recentSales.length > 0 ? (
@@ -429,7 +429,7 @@ export default function UserDetail() {
               </TableBody>
             </Table>
           ) : (
-            <div className="p-8 text-center text-slate-500">
+            <div className="p-8 text-center text-mist">
               No recent transactions
             </div>
           )}

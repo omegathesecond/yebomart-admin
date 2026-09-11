@@ -111,8 +111,8 @@ export default function ShopDetail() {
   if (isLoading) {
     return (
       <div className="space-y-6">
-        <div className="h-10 w-48 bg-slate-800 rounded animate-pulse" />
-        <div className="h-64 bg-slate-800 rounded-xl animate-pulse" />
+        <div className="h-10 w-48 bg-sand rounded-sharp animate-pulse" />
+        <div className="h-64 bg-sand rounded-sharp animate-pulse" />
       </div>
     );
   }
@@ -130,9 +130,9 @@ export default function ShopDetail() {
   if (!shop) {
     return (
       <div className="text-center py-12">
-        <Store className="w-12 h-12 text-slate-600 mx-auto mb-4" />
-        <p className="text-slate-400">Shop not found</p>
-        <Link to="/shops" className="text-amber-500 hover:underline mt-2 inline-block">
+        <Store className="w-12 h-12 text-mist mx-auto mb-4" />
+        <p className="text-mute">Shop not found</p>
+        <Link to="/shops" className="text-brick hover:underline mt-2 inline-block">
           Back to shops
         </Link>
       </div>
@@ -145,13 +145,13 @@ export default function ShopDetail() {
       <div className="flex items-center gap-4">
         <button
           onClick={() => navigate('/shops')}
-          className="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-700 transition-colors"
+          className="p-2 rounded-sharp text-mute hover:text-ink hover:bg-shade transition-colors"
         >
           <ArrowLeft className="w-5 h-5" />
         </button>
         <div className="flex-1">
           <div className="flex items-center gap-3">
-            <h1 className="text-2xl font-bold text-white">{shop.name}</h1>
+            <h1 className="text-2xl font-bold text-ink">{shop.name}</h1>
             <StatusBadge status={status} />
           </div>
         </div>
@@ -166,12 +166,12 @@ export default function ShopDetail() {
         ].map(({ label, value, icon: Icon }) => (
           <Card key={label}>
             <CardContent className="flex items-center gap-4">
-              <div className="w-12 h-12 rounded-lg bg-amber-500/10 flex items-center justify-center">
-                <Icon className="w-6 h-6 text-amber-500" />
+              <div className="w-12 h-12 rounded-sharp bg-wash flex items-center justify-center">
+                <Icon className="w-6 h-6 text-brick" />
               </div>
               <div>
-                <p className="text-2xl font-bold text-white">{value.toLocaleString()}</p>
-                <p className="text-sm text-slate-400">{label}</p>
+                <p className="text-2xl font-bold text-ink">{value.toLocaleString()}</p>
+                <p className="text-sm text-mute">{label}</p>
               </div>
             </CardContent>
           </Card>
@@ -183,46 +183,46 @@ export default function ShopDetail() {
         <div className="lg:col-span-2">
           <Card>
             <CardHeader>
-              <h2 className="text-lg font-semibold text-white flex items-center gap-2">
-                <Store className="w-5 h-5 text-slate-400" />
+              <h2 className="text-lg font-semibold text-ink flex items-center gap-2">
+                <Store className="w-5 h-5 text-mute" />
                 Shop Information
               </h2>
             </CardHeader>
             <CardContent>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div className="flex items-start gap-3">
-                  <User className="w-5 h-5 text-slate-500 mt-0.5" />
+                  <User className="w-5 h-5 text-mist mt-0.5" />
                   <div>
-                    <p className="text-sm text-slate-400">Owner Name</p>
-                    <p className="text-white">{shop.ownerName}</p>
+                    <p className="text-sm text-mute">Owner Name</p>
+                    <p className="text-ink">{shop.ownerName}</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
-                  <Phone className="w-5 h-5 text-slate-500 mt-0.5" />
+                  <Phone className="w-5 h-5 text-mist mt-0.5" />
                   <div>
-                    <p className="text-sm text-slate-400">Phone</p>
-                    <p className="text-white">{shop.ownerPhone}</p>
+                    <p className="text-sm text-mute">Phone</p>
+                    <p className="text-ink">{shop.ownerPhone}</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
-                  <Mail className="w-5 h-5 text-slate-500 mt-0.5" />
+                  <Mail className="w-5 h-5 text-mist mt-0.5" />
                   <div>
-                    <p className="text-sm text-slate-400">Email</p>
-                    <p className="text-white">{shop.ownerEmail || 'Not provided'}</p>
+                    <p className="text-sm text-mute">Email</p>
+                    <p className="text-ink">{shop.ownerEmail || 'Not provided'}</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
-                  <MapPin className="w-5 h-5 text-slate-500 mt-0.5" />
+                  <MapPin className="w-5 h-5 text-mist mt-0.5" />
                   <div>
-                    <p className="text-sm text-slate-400">Address</p>
-                    <p className="text-white">{shop.address || 'Not provided'}</p>
+                    <p className="text-sm text-mute">Address</p>
+                    <p className="text-ink">{shop.address || 'Not provided'}</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
-                  <Calendar className="w-5 h-5 text-slate-500 mt-0.5" />
+                  <Calendar className="w-5 h-5 text-mist mt-0.5" />
                   <div>
-                    <p className="text-sm text-slate-400">Joined</p>
-                    <p className="text-white">
+                    <p className="text-sm text-mute">Joined</p>
+                    <p className="text-ink">
                       {new Date(shop.createdAt).toLocaleDateString('en-US', {
                         year: 'numeric',
                         month: 'long',
@@ -240,7 +240,7 @@ export default function ShopDetail() {
         <div>
           <Card>
             <CardHeader>
-              <h2 className="text-lg font-semibold text-white">Actions</h2>
+              <h2 className="text-lg font-semibold text-ink">Actions</h2>
             </CardHeader>
             <CardContent className="space-y-3">
               <Button
@@ -267,10 +267,10 @@ export default function ShopDetail() {
       {/* Staff */}
       <Card>
         <CardHeader>
-          <h2 className="text-lg font-semibold text-white flex items-center gap-2">
-            <Users className="w-5 h-5 text-slate-400" />
+          <h2 className="text-lg font-semibold text-ink flex items-center gap-2">
+            <Users className="w-5 h-5 text-mute" />
             Staff
-            <span className="text-sm font-normal text-slate-400">
+            <span className="text-sm font-normal text-mute">
               ({shop.users?.length ?? 0})
             </span>
           </h2>
@@ -292,7 +292,7 @@ export default function ShopDetail() {
                 {shop.users.map((member) => (
                   <TableRow key={member.id} onClick={() => navigate(`/users/${member.id}`)}>
                     <TableCell>
-                      <span className="font-medium text-white">{member.name}</span>
+                      <span className="font-medium text-ink">{member.name}</span>
                     </TableCell>
                     <TableCell>{member.role}</TableCell>
                     <TableCell>{member.phone}</TableCell>
@@ -305,7 +305,7 @@ export default function ShopDetail() {
                         : 'Never'}
                     </TableCell>
                     <TableCell>
-                      <ChevronRight className="w-5 h-5 text-slate-500" />
+                      <ChevronRight className="w-5 h-5 text-mist" />
                     </TableCell>
                   </TableRow>
                 ))}
@@ -313,8 +313,8 @@ export default function ShopDetail() {
             </Table>
           ) : (
             <div className="p-8 text-center">
-              <Users className="w-12 h-12 text-slate-600 mx-auto mb-4" />
-              <p className="text-slate-400">No staff yet</p>
+              <Users className="w-12 h-12 text-mist mx-auto mb-4" />
+              <p className="text-mute">No staff yet</p>
             </div>
           )}
         </CardContent>
@@ -330,13 +330,13 @@ export default function ShopDetail() {
         title={status === 'suspended' ? 'Reactivate Shop' : 'Suspend Shop'}
       >
         <div className="space-y-4">
-          <p className="text-slate-300">
+          <p className="text-body">
             {status === 'suspended'
               ? 'Are you sure you want to reactivate this shop? The owner will regain access immediately.'
               : 'Are you sure you want to suspend this shop? The owner will lose access until reactivated.'}
           </p>
           {suspendError && (
-            <div className="flex items-center gap-2 p-3 bg-red-500/10 border border-red-500/20 rounded-lg text-red-400 text-sm">
+            <div className="flex items-center gap-2 p-3 bg-bad/10 border border-bad/20 rounded-sharp text-bad text-sm">
               <AlertTriangle className="w-4 h-4 flex-shrink-0" />
               {suspendError}
             </div>
@@ -374,14 +374,14 @@ export default function ShopDetail() {
         title="Delete Shop"
       >
         <div className="space-y-4">
-          <div className="p-4 bg-red-500/10 border border-red-500/20 rounded-lg">
-            <p className="text-red-400 font-medium">Warning: This action cannot be undone!</p>
-            <p className="text-slate-300 mt-2 text-sm">
+          <div className="p-4 bg-bad/10 border border-bad/20 rounded-sharp">
+            <p className="text-bad font-medium">Warning: This action cannot be undone!</p>
+            <p className="text-body mt-2 text-sm">
               Deleting this shop will permanently remove all associated data including products, sales, and user accounts.
             </p>
           </div>
           {deleteError && (
-            <div className="flex items-center gap-2 p-3 bg-red-500/10 border border-red-500/20 rounded-lg text-red-400 text-sm">
+            <div className="flex items-center gap-2 p-3 bg-bad/10 border border-bad/20 rounded-sharp text-bad text-sm">
               <AlertTriangle className="w-4 h-4 flex-shrink-0" />
               {deleteError}
             </div>

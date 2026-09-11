@@ -26,3 +26,4 @@ dist-ssr
 # macOS AppleDouble resource forks
 ._*
 .DS_Store
+.claude/launch.json

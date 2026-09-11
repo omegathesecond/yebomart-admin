@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { Store, Mail, Lock, AlertCircle } from 'lucide-react';
+import { Mail, Lock, AlertCircle } from 'lucide-react';
+import YeboLogo from '../components/YeboLogo';
 import Button from '../components/Button';
 
 export default function Login() {
@@ -31,21 +32,19 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-900 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-cream flex items-center justify-center p-4">
       <div className="w-full max-w-md">
         {/* Logo */}
-        <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-amber-500 to-orange-600 rounded-2xl mb-4">
-            <Store className="w-9 h-9 text-white" />
-          </div>
-          <h1 className="text-2xl font-bold text-white">YeboMart Admin</h1>
-          <p className="text-slate-400 mt-2">Sign in to access the admin dashboard</p>
+        <div className="mb-8 text-center">
+          <YeboLogo suffix="Mart" chip="Admin" />
+          <h1 className="mt-5 text-[26px] font-semibold tracking-[-0.03em]">Staff sign in</h1>
+          <p className="mt-2 text-[14px] text-mute">This dashboard manages every shop on YeboMart.</p>
         </div>
 
         {/* Login Form */}
-        <div className="bg-slate-800 border border-slate-700 rounded-xl p-6">
+        <div className="rounded-sharp border border-line-strong bg-cream p-6">
           {error && (
-            <div className="flex items-center gap-2 p-3 mb-4 bg-red-500/10 border border-red-500/20 rounded-lg text-red-400 text-sm">
+            <div className="mb-4 flex items-center gap-2 rounded-sharp border border-bad bg-cream p-3 text-[13px] text-bad">
               <AlertCircle className="w-5 h-5 flex-shrink-0" />
               {error}
             </div>
@@ -53,35 +52,35 @@ export default function Login() {
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-sm font-medium text-slate-300 mb-1">
+              <label className="eyebrow mb-2 block">
                 Email Address
               </label>
               <div className="relative">
-                <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
+                <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-[17px] w-[17px] -translate-y-1/2 text-mute" />
                 <input
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="admin@yebomart.com"
                   required
-                  className="w-full pl-11 pr-4 py-2 bg-slate-700 border border-slate-600 rounded-lg text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent"
+                  className="input pl-11"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-slate-300 mb-1">
+              <label className="eyebrow mb-2 block">
                 Password
               </label>
               <div className="relative">
-                <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
+                <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-[17px] w-[17px] -translate-y-1/2 text-mute" />
                 <input
                   type="password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
                   required
-                  className="w-full pl-11 pr-4 py-2 bg-slate-700 border border-slate-600 rounded-lg text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent"
+                  className="input pl-11"
                 />
               </div>
             </div>
@@ -97,7 +96,7 @@ export default function Login() {
           </form>
         </div>
 
-        <p className="text-center text-sm text-slate-500 mt-6">
+        <p className="m mt-6 text-center text-[11px] uppercase tracking-[0.1em] text-mist">
           &copy; {new Date().getFullYear()} YeboMart. All rights reserved.
         </p>
       </div>

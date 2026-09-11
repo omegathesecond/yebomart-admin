@@ -85,10 +85,10 @@ export default function Shops() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-white">Shops</h1>
-          <p className="text-slate-400">Manage all registered shops</p>
+          <h1 className="text-2xl font-bold text-ink">Shops</h1>
+          <p className="text-mute">Manage all registered shops</p>
         </div>
-        <div className="flex items-center gap-2 text-sm text-slate-400">
+        <div className="flex items-center gap-2 text-sm text-mute">
           <Store className="w-4 h-4" />
           {total} shops
         </div>
@@ -98,13 +98,13 @@ export default function Shops() {
         <CardHeader>
           <div className="flex flex-col sm:flex-row gap-4">
             <div className="relative flex-1">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-mute" />
               <input
                 type="text"
                 value={search}
                 onChange={(e) => handleSearch(e.target.value)}
                 placeholder="Search shops, owners, or phone..."
-                className="w-full pl-10 pr-4 py-2 bg-slate-700 border border-slate-600 rounded-lg text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent"
+                className="w-full pl-10 pr-4 py-2 bg-shade border border-line-strong rounded-sharp text-ink placeholder-mist focus:outline-none focus:ring-2 focus:ring-ink focus:border-transparent"
               />
             </div>
             <div className="flex gap-2">
@@ -114,7 +114,7 @@ export default function Shops() {
                   setStatusFilter(e.target.value);
                   setSearchParams({ page: '1', search, status: e.target.value });
                 }}
-                className="px-3 py-2 bg-slate-700 border border-slate-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-amber-500"
+                className="px-3 py-2 bg-shade border border-line-strong rounded-sharp text-ink focus:outline-none focus:ring-2 focus:ring-ink"
               >
                 <option value="all">All Status</option>
                 <option value="active">Active</option>
@@ -126,14 +126,14 @@ export default function Shops() {
         <CardContent className="p-0">
           {isLoading ? (
             <div className="p-8 text-center">
-              <div className="w-8 h-8 border-4 border-amber-500 border-t-transparent rounded-full animate-spin mx-auto" />
+              <div className="w-8 h-8 border-4 border-ink border-t-transparent rounded-full animate-spin mx-auto" />
             </div>
           ) : error ? (
             <ErrorState message={error} onRetry={() => setReloadKey((k) => k + 1)} />
           ) : shops.length === 0 ? (
             <div className="p-8 text-center">
-              <Store className="w-12 h-12 text-slate-600 mx-auto mb-4" />
-              <p className="text-slate-400">No shops found</p>
+              <Store className="w-12 h-12 text-mist mx-auto mb-4" />
+              <p className="text-mute">No shops found</p>
             </div>
           ) : (
             <>
@@ -153,10 +153,10 @@ export default function Shops() {
                     <TableRow key={shop.id} onClick={() => navigate(`/shops/${shop.id}`)}>
                       <TableCell>
                         <div className="flex items-center gap-3">
-                          <div className="w-8 h-8 bg-gradient-to-br from-amber-500 to-orange-600 rounded-lg flex items-center justify-center">
-                            <Store className="w-4 h-4 text-white" />
+                          <div className="w-8 h-8 bg-brand rounded-sharp flex items-center justify-center">
+                            <Store className="w-4 h-4 text-ink" />
                           </div>
-                          <span className="font-medium text-white">{shop.name}</span>
+                          <span className="font-medium text-ink">{shop.name}</span>
                         </div>
                       </TableCell>
                       <TableCell>{shop.ownerName}</TableCell>
@@ -164,13 +164,13 @@ export default function Shops() {
                       <TableCell><StatusBadge status={shop.status} /></TableCell>
                       <TableCell>{new Date(shop.createdAt).toLocaleDateString()}</TableCell>
                       <TableCell>
-                        <ChevronRight className="w-5 h-5 text-slate-500" />
+                        <ChevronRight className="w-5 h-5 text-mist" />
                       </TableCell>
                     </TableRow>
                   ))}
                 </TableBody>
               </Table>
-              <div className="border-t border-slate-700">
+              <div className="border-t border-line">
                 <Pagination page={page} totalPages={totalPages} onPageChange={handlePageChange} />
               </div>
             </>
