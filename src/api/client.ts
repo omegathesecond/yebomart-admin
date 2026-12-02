@@ -20,6 +20,7 @@ export interface BarcodeRecord {
   gtin: string; barcode: string; name: string; brand: string; packLabel: string; category: string;
   imageUrl: string; markets: string[]; source: string; sourceUrl: string;
 }
+export interface CaptureRecord {id:string;barcode:string;status:string;draft:PhotoDraft|null;error:string|null;imageUrl:string|null;createdAt:string;}
 export type BarcodeInput = Omit<BarcodeRecord, 'gtin'>;
 export interface PhotoDraft {
   name: string; brand: string; packLabel: string; category: string; barcode: string;
@@ -56,7 +57,7 @@ class AdminApiClient {
     localStorage.removeItem('yebomart_admin_token');
   }
 
-  private async request<T>(endpoint: string, options: RequestInit = {}): Promise<{ data?: T; error?: string }> {
+  private async request<T>(endpoint: string, options: RequestInit = {},format:'json'|'blob'='json'): Promise<{ data?: T; error?: string }> {
     const token = this.getToken();
     const headers: HeadersInit = {
       ...(!(options.body instanceof FormData) && { 'Content-Type': 'application/json' }),
@@ -76,6 +77,7 @@ class AdminApiClient {
         this.onUnauthorized?.();
         return { error: 'Session expired. Please log in again.' };
       }
+      if(response.ok&&format==='blob')return {data:await response.blob() as T};
       const json = await response.json();
       if (!response.ok) return { error: json.message || 'Request failed' };
       // API wraps responses in { success, data }
@@ -85,6 +87,9 @@ class AdminApiClient {
     }
   }
 
+  getCaptures(){return this.request<CaptureRecord[]>('/api/admin/captures');}
+  capturePhoto(id:string,original=false){return this.request<Blob>('/api/admin/captures/'+encodeURIComponent(id)+'/image'+(original?'?original=true':''),{},'blob');}
+  approveCapture(id:string,product:BarcodeInput){return this.request<BarcodeRecord>('/api/admin/captures/'+encodeURIComponent(id)+'/approve',{method:'POST',body:JSON.stringify(product)});}
   // Auth
   async login(email: string, password: string) {
     const result = await this.request<{ accessToken: string; admin: any }>('/api/admin/login', {
