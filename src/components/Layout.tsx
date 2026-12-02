@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import {
   LayoutDashboard,
+  Barcode,
   Store,
   Users,
   CreditCard,
@@ -20,6 +21,7 @@ const navigation = [
   { name: 'Shops', href: '/shops', icon: Store },
   { name: 'Users', href: '/users', icon: Users },
   { name: 'Shop Status', href: '/subscriptions', icon: CreditCard },
+  { name: 'Barcode catalogue', href: '/catalogue', icon: Barcode },
   { name: 'Settings', href: '/settings', icon: Settings },
 ];
 
