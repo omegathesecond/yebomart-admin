@@ -10,6 +10,7 @@ import Users from './pages/Users';
 import UserDetail from './pages/UserDetail';
 import Subscriptions from './pages/Subscriptions';
 import Settings from './pages/Settings';
+import BarcodeCatalogue from './pages/BarcodeCatalogue';
 
 function App() {
   return (
@@ -29,6 +30,7 @@ function App() {
                     <Route path="/users" element={<Users />} />
                     <Route path="/users/:id" element={<UserDetail />} />
                     <Route path="/subscriptions" element={<Subscriptions />} />
+                    <Route path="/catalogue" element={<BarcodeCatalogue />} />
                     <Route path="/settings" element={<Settings />} />
                     <Route path="*" element={<Navigate to="/" replace />} />
                   </Routes>

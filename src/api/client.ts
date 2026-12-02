@@ -16,6 +16,16 @@ function buildQuery(params?: Record<string, string | number | undefined>): strin
   return str ? `?${str}` : '';
 }
 
+export interface BarcodeRecord {
+  gtin: string; barcode: string; name: string; brand: string; packLabel: string; category: string;
+  imageUrl: string; markets: string[]; source: string; sourceUrl: string;
+}
+export type BarcodeInput = Omit<BarcodeRecord, 'gtin'>;
+export interface PhotoDraft {
+  name: string; brand: string; packLabel: string; category: string; barcode: string;
+  evidence: string; warnings: string[];
+}
+
 class AdminApiClient {
   private token: string | null = null;
   private onUnauthorized: (() => void) | null = null;
@@ -49,7 +59,7 @@ class AdminApiClient {
   private async request<T>(endpoint: string, options: RequestInit = {}): Promise<{ data?: T; error?: string }> {
     const token = this.getToken();
     const headers: HeadersInit = {
-      'Content-Type': 'application/json',
+      ...(!(options.body instanceof FormData) && { 'Content-Type': 'application/json' }),
       ...(token && { Authorization: `Bearer ${token}` }),
       ...options.headers,
     };
@@ -184,6 +194,26 @@ class AdminApiClient {
 
   async getAnalytics(period: 'day' | 'week' | 'month') {
     return this.request<any>(`/api/admin/analytics?period=${period}`);
+  }
+
+  async getCatalogue(params: { search?: string; market?: string; page: number }) {
+    return this.request<{ products: BarcodeRecord[]; total: number; page: number; limit: number }>('/api/admin/catalogue' + buildQuery(params));
+  }
+  async saveBarcode(product: BarcodeInput, gtin?: string) {
+    return this.request<BarcodeRecord>('/api/admin/catalogue' + (gtin ? '/' + encodeURIComponent(gtin) : ''), {
+      method: gtin ? 'PATCH' : 'POST', body: JSON.stringify(product),
+    });
+  }
+  async importBarcodes(products: BarcodeInput[]) {
+    return this.request<{ products: BarcodeRecord[] }>('/api/admin/catalogue/import', { method: 'POST', body: JSON.stringify({ products }) });
+  }
+  async readProductPhoto(file: File) {
+    const body = new FormData(); body.append('file', file);
+    return this.request<PhotoDraft>('/api/admin/catalogue/photo-draft', { method: 'POST', body });
+  }
+  async uploadCataloguePhoto(file: File) {
+    const body = new FormData(); body.append('file', file);
+    return this.request<{ url: string }>('/api/admin/catalogue/photo', { method: 'POST', body });
   }
 
   // Health
