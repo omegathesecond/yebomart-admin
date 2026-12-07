@@ -26,6 +26,7 @@ export default function BarcodeCatalogue() {
   const [reviewed, setReviewed] = useState(false), [draft, setDraft] = useState<PhotoDraft>();
   const [photo, setPhoto] = useState<File>(), [importRows, setImportRows] = useState<BarcodeInput[]>();
   const [captureId,setCaptureId]=useState<string>();
+  const [captureHasBarcode,setCaptureHasBarcode]=useState(false);
   const locked = useRef(false);
   useEffect(() => {
     let current = true;
@@ -41,7 +42,7 @@ export default function BarcodeCatalogue() {
   }, [search, market, page, reload]);
   const start = (record?: BarcodeRecord) => {
     setForm(record ? { barcode:record.barcode, name:record.name, brand:record.brand, packLabel:record.packLabel, category:record.category, imageUrl:record.imageUrl, markets:record.markets, source:record.source, sourceUrl:record.sourceUrl } : emptyProduct());
-    setCaptureId(undefined);setGtin(record?.gtin); setDraft(undefined); setPhoto(undefined); setImportRows(undefined); setReviewed(false); setError(''); setNotice('');
+    setCaptureId(undefined);setCaptureHasBarcode(false);setGtin(record?.gtin); setDraft(undefined); setPhoto(undefined); setImportRows(undefined); setReviewed(false); setError(''); setNotice('');
   };
   async function work(fn: () => Promise<void>) {
     if (locked.current) return;
@@ -66,7 +67,7 @@ export default function BarcodeCatalogue() {
     </div>
     {error && <div role="alert" className="border border-bad/30 bg-bad/5 p-4 text-bad">{error}<button className="underline ml-3" onClick={() => setReload(v => v + 1)}>Retry catalogue</button></div>}
     {notice && <p role="status" className="border border-line bg-sand p-4">{notice}</p>}
-    {!form&&<CaptureInbox reload={reload} canWrite={canWrite} onReview={capture=>{start();setCaptureId(capture.id);setForm({...emptyProduct(),barcode:capture.barcode,name:capture.draft?.name||'',brand:capture.draft?.brand||'',packLabel:capture.draft?.packLabel||'',category:capture.draft?.category||'',source:'Reviewed shop package capture'});}}/>}
+    {!form&&<CaptureInbox reload={reload} canWrite={canWrite} onReview={capture=>{start();setCaptureId(capture.id);setCaptureHasBarcode(!!capture.hasBarcodePhoto);setForm({...emptyProduct(),barcode:capture.barcode,name:capture.draft?.name||'',brand:capture.draft?.brand||'',packLabel:capture.draft?.packLabel||'',category:capture.draft?.category||'',source:capture.teamMemberId?'YeboMart team package review':'Reviewed shop package capture'});}}/>}
     {form && <Card><CardContent><form className="space-y-5" onInvalidCapture={e => (e.target as HTMLElement).closest('details')?.setAttribute('open', '')} onSubmit={e => { e.preventDefault(); if (!reviewed) return; void work(async () => {
       let imageUrl = form.imageUrl;
       if (photo) { const upload = await adminApi.uploadCataloguePhoto(photo); if (!upload.data) throw new Error(upload.error || 'The photo could not be saved.'); imageUrl = upload.data.url; setForm(f => f && ({ ...f, imageUrl })); setPhoto(undefined); }
@@ -75,7 +76,7 @@ export default function BarcodeCatalogue() {
       setForm(null); setDraft(undefined); setNotice('Catalogue product saved. Shops can now find it by scanning this barcode.'); setReload(v => v + 1);
     }); }}>
       <div className="flex items-center justify-between gap-3"><h2 className="text-xl font-semibold">{gtin ? 'Edit catalogue product' : 'Add a barcode product'}</h2><Button type="button" variant="ghost" disabled={busy} onClick={() => setForm(null)}>Close</Button></div>
-      {captureId&&<div className="grid grid-cols-2 gap-3 border border-line p-3"><div><p className="text-xs text-mute">Original</p><CapturePhoto id={captureId} original/></div><div><p className="text-xs text-mute">Cleaned photo for publication</p><CapturePhoto id={captureId}/></div></div>}
+      {captureId&&<div className="grid grid-cols-2 gap-3 border border-line p-3"><div><p className="text-xs text-mute">Front photo</p><CapturePhoto id={captureId} original/></div>{captureHasBarcode&&<div><p className="text-xs text-mute">Barcode photo</p><CapturePhoto id={captureId} barcode/></div>}<div><p className="text-xs text-mute">Cleaned photo for publication</p><CapturePhoto id={captureId}/></div></div>}
       <p className="text-sm text-mute">Scan the barcode and enter the name, or start with a package photo.</p>
       <fieldset disabled={busy} className="grid sm:grid-cols-2 gap-4">{field('barcode','Barcode — scan or type',true)}{field('name','Product name and variant',true)}</fieldset>
       <label className="btn btn-secondary inline-flex cursor-pointer"><Camera className="w-4 h-4" />{busy ? 'Working…' : 'Read package photo with Yebo AI'}<input type="file" accept="image/jpeg,image/png,image/webp" capture="environment" className="sr-only" aria-label="Read package photo" disabled={busy} onChange={e => { const f=e.target.files?.[0]; e.target.value=''; if (f) void readPhoto(f); }} /></label>
