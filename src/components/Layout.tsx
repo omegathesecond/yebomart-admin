@@ -71,7 +71,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           <span className="eyebrow">Manage</span>
         </div>
         <nav className="flex flex-col px-3">
-          {navigation.map((item) => {
+          {[...navigation,...(user?.role==='SUPER_ADMIN'?[{name:'Product team',href:'/product-team',icon:Users}]:[]),...(['ADMIN','SUPER_ADMIN'].includes(user?.role||'')?[{name:'Phone capture',href:'/capture',icon:Barcode}]:[])].map((item) => {
             const isActive = location.pathname === item.href ||
               (item.href !== '/' && location.pathname.startsWith(item.href));
             return (

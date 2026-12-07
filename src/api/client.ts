@@ -20,7 +20,8 @@ export interface BarcodeRecord {
   gtin: string; barcode: string; name: string; brand: string; packLabel: string; category: string;
   imageUrl: string; markets: string[]; source: string; sourceUrl: string;
 }
-export interface CaptureRecord {id:string;barcode:string;status:string;draft:PhotoDraft|null;error:string|null;imageUrl:string|null;createdAt:string;}
+export interface CaptureRecord {teamMemberId?:string;hasBarcodePhoto?:boolean;submittedAt?:string;approvedAt?:string;reviewNote?:string;id:string;barcode:string;status:string;draft:PhotoDraft|null;error:string|null;imageUrl:string|null;createdAt:string;}
+export interface TeamAccount {id:string;name:string;email:string;isActive:boolean;createdAt:string;}
 export type BarcodeInput = Omit<BarcodeRecord, 'gtin'>;
 export interface PhotoDraft {
   name: string; brand: string; packLabel: string; category: string; barcode: string;
@@ -87,8 +88,17 @@ class AdminApiClient {
     }
   }
 
+  getTeamCaptures(page=1){return this.request<{captures:CaptureRecord[];total:number;page:number}>('/api/admin/team-captures?page='+page);}
+  uploadTeamCapture(id:string,front:File,barcode:File){const body=new FormData();body.append('front',front);body.append('barcode',barcode);return this.request<CaptureRecord>('/api/admin/team-captures/'+id,{method:'POST',body});}
+  submitTeamCapture(id:string,product:Pick<PhotoDraft,'name'|'barcode'|'brand'|'packLabel'|'category'>){return this.request<CaptureRecord>('/api/admin/team-captures/'+id+'/submit',{method:'POST',body:JSON.stringify({...product,confirmed:true})});}
+  retryTeamCapture(id:string){return this.request<{queued:boolean}>('/api/admin/team-captures/'+id+'/retry',{method:'POST'});}
+  teamPhoto(id:string,photo:'front'|'barcode'|'cutout'){return this.request<Blob>('/api/admin/team-captures/'+id+'/image?photo='+photo,{},'blob');}
+  returnCapture(id:string,note:string){return this.request<CaptureRecord>('/api/admin/captures/'+id+'/return',{method:'POST',body:JSON.stringify({note})});}
+  getProductTeam(){return this.request<TeamAccount[]>('/api/admin/product-team');}
+  createTeamAccount(input:{name:string;email:string;password:string}){return this.request<TeamAccount>('/api/admin/product-team',{method:'POST',body:JSON.stringify(input)});}
+  setTeamActive(id:string,isActive:boolean){return this.request<TeamAccount>('/api/admin/product-team/'+id,{method:'PATCH',body:JSON.stringify({isActive})});}
   getCaptures(){return this.request<CaptureRecord[]>('/api/admin/captures');}
-  capturePhoto(id:string,original=false){return this.request<Blob>('/api/admin/captures/'+encodeURIComponent(id)+'/image'+(original?'?original=true':''),{},'blob');}
+  capturePhoto(id:string,original=false,barcode=false){return this.request<Blob>('/api/admin/captures/'+encodeURIComponent(id)+'/image'+(barcode?'?photo=barcode':original?'?original=true':''),{},'blob');}
   approveCapture(id:string,product:BarcodeInput){return this.request<BarcodeRecord>('/api/admin/captures/'+encodeURIComponent(id)+'/approve',{method:'POST',body:JSON.stringify(product)});}
   // Auth
   async login(email: string, password: string) {
