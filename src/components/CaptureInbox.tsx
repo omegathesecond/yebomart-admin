@@ -1,9 +1,9 @@
 import {useEffect,useState} from 'react';
 import {adminApi,type CaptureRecord} from '../api/client';
 import Button from './Button';
-export function CapturePhoto({id,original=false,barcode=false,team=false}:{id:string;original?:boolean;barcode?:boolean;team?:boolean}){
+export function CapturePhoto({id,original=false,barcode=false}:{id:string;original?:boolean;barcode?:boolean}){
  const [url,setUrl]=useState(''),[error,setError]=useState('');
- useEffect(()=>{let active=true,u='';setUrl('');setError('');void (team?adminApi.teamPhoto(id,barcode?'barcode':original?'front':'cutout'):adminApi.capturePhoto(id,original,barcode)).then(result=>{if(!active)return;if(!result.data){setError(result.error||'Photo could not load.');return;}u=URL.createObjectURL(result.data);setUrl(u);});return()=>{active=false;if(u)URL.revokeObjectURL(u);};},[id,original,barcode,team]);
+ useEffect(()=>{let active=true,u='';setUrl('');setError('');void adminApi.capturePhoto(id,original,barcode).then(result=>{if(!active)return;if(!result.data){setError(result.error||'Photo could not load.');return;}u=URL.createObjectURL(result.data);setUrl(u);});return()=>{active=false;if(u)URL.revokeObjectURL(u);};},[id,original,barcode]);
  return url?<img src={url} alt={barcode?'Barcode photo':original?'Front photo':'Cleaned product photo'} className="w-full h-44 object-contain"/>:<p className="text-sm text-mute p-4">{error||'Loading photo…'}</p>;
 }
 export function CaptureInbox({reload,canWrite,onReview}:{reload:number;canWrite:boolean;onReview:(capture:CaptureRecord)=>void}){

@@ -37,8 +37,8 @@ export default function Login() {
         {/* Logo */}
         <div className="mb-8 text-center">
           <YeboLogo suffix="Mart" chip="Admin" />
-          <h1 className="mt-5 text-[26px] font-semibold tracking-[-0.03em]">Staff sign in</h1>
-          <p className="mt-2 text-[14px] text-mute">Sign in to your YeboMart team account.</p>
+          <h1 className="mt-5 text-[26px] font-semibold tracking-[-0.03em]">Admin sign in</h1>
+          <p className="mt-2 text-[14px] text-mute">Sign in to your YeboMart admin account.</p>
         </div>
 
         {/* Login Form */}
