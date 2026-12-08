@@ -20,7 +20,8 @@ export interface BarcodeRecord {
   gtin: string; barcode: string; name: string; brand: string; packLabel: string; category: string;
   imageUrl: string; markets: string[]; source: string; sourceUrl: string;
 }
-export interface CaptureRecord {teamMemberId?:string;hasBarcodePhoto?:boolean;submittedAt?:string;approvedAt?:string;reviewNote?:string;id:string;barcode:string;status:string;draft:PhotoDraft|null;error:string|null;imageUrl:string|null;createdAt:string;}
+export interface TeamProductLookup {product:BarcodeRecord|null;pending:boolean;message:string;}
+export interface CaptureRecord {existingProduct?:BarcodeRecord|null;teamMemberId?:string;hasBarcodePhoto?:boolean;submittedAt?:string;approvedAt?:string;reviewNote?:string;id:string;barcode:string;status:string;draft:PhotoDraft|null;error:string|null;imageUrl:string|null;createdAt:string;}
 export interface TeamAccount {id:string;name:string;email:string;isActive:boolean;createdAt:string;}
 export type BarcodeInput = Omit<BarcodeRecord, 'gtin'>;
 export interface PhotoDraft {
@@ -88,6 +89,7 @@ class AdminApiClient {
     }
   }
 
+  lookupTeamIdentifier(identifier:string,captureId?:string,signal?:AbortSignal){return this.request<TeamProductLookup>('/api/admin/team-captures/lookup/'+encodeURIComponent(identifier)+(captureId?'?captureId='+encodeURIComponent(captureId):''),{signal});}
   getTeamCaptures(page=1){return this.request<{captures:CaptureRecord[];total:number;page:number}>('/api/admin/team-captures?page='+page);}
   uploadTeamCapture(id:string,front:File,barcode:File){const body=new FormData();body.append('front',front);body.append('barcode',barcode);return this.request<CaptureRecord>('/api/admin/team-captures/'+id,{method:'POST',body});}
   submitTeamCapture(id:string,product:Pick<PhotoDraft,'name'|'barcode'|'brand'|'packLabel'|'category'>){return this.request<CaptureRecord>('/api/admin/team-captures/'+id+'/submit',{method:'POST',body:JSON.stringify({...product,confirmed:true})});}
