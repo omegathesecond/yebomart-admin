@@ -13,11 +13,12 @@ import Settings from './pages/Settings';
 import BarcodeCatalogue from './pages/BarcodeCatalogue';
 
 import TeamCapture from './pages/TeamCapture';
+import TeamHome from './pages/TeamHome';
 import ProductTeam from './pages/ProductTeam';
 function Workspace(){
  const {user}=useAuth();
- if(user?.role==='CATALOGUE_COLLECTOR')return <Routes><Route path="/capture" element={<TeamCapture/>}/><Route path="/settings" element={<div className="max-w-2xl mx-auto p-4"><Settings/><a className="underline inline-flex min-h-11 items-center" href="/capture">Back to products</a></div>}/><Route path="*" element={<Navigate to="/capture" replace/>}/></Routes>;
- return <Routes><Route path="/capture" element={<TeamCapture/>}/><Route path="/*" element={<Layout><Routes>
+ if(user?.role==='CATALOGUE_COLLECTOR')return <Routes><Route path="/team" element={<TeamHome/>}/><Route path="/capture" element={<TeamCapture/>}/><Route path="/settings" element={<div className="max-w-2xl mx-auto p-4"><Settings/><a className="underline inline-flex min-h-11 items-center" href="/team">Product workspace</a></div>}/><Route path="*" element={<Navigate to="/team" replace/>}/></Routes>;
+ return <Routes><Route path="/team" element={<TeamHome/>}/><Route path="/capture" element={<TeamCapture/>}/><Route path="/*" element={<Layout><Routes>
   <Route path="/" element={<Dashboard/>}/><Route path="/shops" element={<Shops/>}/><Route path="/shops/:id" element={<ShopDetail/>}/>
   <Route path="/users" element={<Users/>}/><Route path="/users/:id" element={<UserDetail/>}/><Route path="/subscriptions" element={<Subscriptions/>}/>
   <Route path="/catalogue" element={<BarcodeCatalogue/>}/><Route path="/settings" element={<Settings/>}/>

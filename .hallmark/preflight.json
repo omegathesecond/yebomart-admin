@@ -1,1 +1,25 @@
-{"scanned":"2026-12-07","scope":"app","findings":{"framework":"Vite / React, package.json","fonts":"Space Grotesk, src/index.css:35","palette":"YeboMart cream, ink and orange, src/index.css:15","controls":"existing Button and Input components"},"preserve":["house tokens","existing admin shell","shared authenticated photo component"],"introduce":["phone capture workspace","paired product photos","short packaging review","submission status"]}
+{
+  "scanned": "2026-12-07",
+  "scope": "app",
+  "findings": {
+    "framework": "Vite / React, package.json",
+    "fonts": "Space Grotesk, src/index.css:35",
+    "palette": "YeboMart cream, ink and orange, src/index.css:15",
+    "controls": "existing Button and Input components"
+  },
+  "preserve": [
+    "house tokens",
+    "existing admin shell",
+    "shared authenticated photo component"
+  ],
+  "introduce": [
+    "phone capture workspace",
+    "paired product photos",
+    "short packaging review",
+    "submission status",
+    "two-action product workspace",
+    "shared barcode and ISBN lookup",
+    "existing product identity view"
+  ],
+  "updated": "2026-12-08"
+}
